@@ -1,0 +1,109 @@
+<ion-app>
+  <ion-menu contentId="main-content" side="start" type="overlay">
+    <ion-header>
+      <ion-toolbar color="primary">
+        <div class="menu-header">
+          <div class="logo-container">
+            <ion-icon name="storefront" class="logo-icon"></ion-icon>
+          </div>
+          <div class="menu-info">
+            <h2>VentasFrank</h2>
+            <p>{{ usuarioNombre }}</p>
+            <ion-badge color="light" class="rol-badge">{{ rolLabel }}</ion-badge>
+          </div>
+        </div>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content>
+      <ion-list lines="none">
+        <ion-menu-toggle auto-hide="false">
+          <ion-item button routerLink="/dashboard" routerLinkActive="active-item" detail="false">
+            <ion-icon slot="start" name="home-outline"></ion-icon>
+            <ion-label>Dashboard</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+        <ion-item-divider>
+          <ion-label>Catálogo</ion-label>
+        </ion-item-divider>
+
+        <ion-menu-toggle auto-hide="false">
+          <ion-item button routerLink="/productos" routerLinkActive="active-item" detail="false">
+            <ion-icon slot="start" name="shirt-outline"></ion-icon>
+            <ion-label>Productos</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+        <ion-menu-toggle auto-hide="false">
+          <ion-item button routerLink="/proveedores" routerLinkActive="active-item" detail="false">
+            <ion-icon slot="start" name="business-outline"></ion-icon>
+            <ion-label>Proveedores</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+        <ion-item-divider>
+          <ion-label>Ventas</ion-label>
+        </ion-item-divider>
+
+        <ion-menu-toggle auto-hide="false">
+          <ion-item button routerLink="/clientes" routerLinkActive="active-item" detail="false">
+            <ion-icon slot="start" name="people-outline"></ion-icon>
+            <ion-label>Clientes</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+        <ion-menu-toggle auto-hide="false">
+          <ion-item button routerLink="/ventas" routerLinkActive="active-item" detail="false">
+            <ion-icon slot="start" name="bag-handle-outline"></ion-icon>
+            <ion-label>Ventas</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+        <ion-menu-toggle auto-hide="false">
+          <ion-item button routerLink="/pagos" routerLinkActive="active-item" detail="false">
+            <ion-icon slot="start" name="cash-outline"></ion-icon>
+            <ion-label>Pagos</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+        <ion-item-divider *ngIf="esAdmin">
+          <ion-label>Administración</ion-label>
+        </ion-item-divider>
+
+        <ion-menu-toggle auto-hide="false" *ngIf="esAdmin">
+          <ion-item button routerLink="/reportes" routerLinkActive="active-item" detail="false">
+            <ion-icon slot="start" name="bar-chart-outline"></ion-icon>
+            <ion-label>Reportes</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+        <ion-item-divider>
+          <ion-label>Sistema</ion-label>
+        </ion-item-divider>
+
+        <ion-menu-toggle auto-hide="false">
+          <ion-item button routerLink="/configuracion" routerLinkActive="active-item" detail="false">
+            <ion-icon slot="start" name="settings-outline"></ion-icon>
+            <ion-label>Configuración</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+        <ion-menu-toggle auto-hide="false">
+          <ion-item button (click)="cerrarSesion()" detail="false" class="logout-item">
+            <ion-icon slot="start" name="log-out-outline" color="danger"></ion-icon>
+            <ion-label color="danger">Cerrar Sesión</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+      </ion-list>
+    </ion-content>
+
+    <ion-footer>
+      <ion-toolbar>
+        <p class="version-label">VentasFrank v1.0</p>
+      </ion-toolbar>
+    </ion-footer>
+  </ion-menu>
+
+  <ion-router-outlet id="main-content"></ion-router-outlet>
+</ion-app>

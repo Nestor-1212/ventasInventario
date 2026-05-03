@@ -1,0 +1,113 @@
+.comprobante-card {
+  margin: 16px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+}
+
+.comp-header {
+  background: linear-gradient(135deg, #8B0000, #c41e3a);
+  color: #fff;
+  text-align: center;
+  padding: 24px 16px 20px;
+
+  .comp-logo {
+    font-size: 36px;
+    display: block;
+    margin: 0 auto 8px;
+  }
+
+  h2 { margin: 0; font-size: 20px; font-weight: 800; }
+  p { margin: 4px 0 0; font-size: 12px; opacity: 0.85; }
+}
+
+.comp-body {
+  padding: 16px;
+  border-bottom: 2px dashed #e5e7eb;
+}
+
+.comp-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f3f4f6;
+  font-size: 13px;
+
+  span { color: #6b7280; }
+  strong { font-size: 14px; }
+
+  &:last-child { border-bottom: none; }
+}
+
+.monto-row {
+  padding: 12px 0;
+
+  .monto-pagado {
+    font-size: 22px;
+    color: #16a34a;
+  }
+}
+
+.sin-deuda { color: #16a34a; }
+
+.comp-items {
+  padding: 16px;
+  border-bottom: 2px dashed #e5e7eb;
+}
+
+.comp-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #9ca3af;
+  margin: 0 0 10px;
+  letter-spacing: 0.06em;
+}
+
+.comp-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 4px 0;
+  color: #374151;
+
+  .item-monto { font-weight: 600; }
+}
+
+.comp-qr {
+  padding: 16px;
+  text-align: center;
+  border-bottom: 2px dashed #e5e7eb;
+
+  .qr-canvas {
+    display: block;
+    margin: 8px auto;
+    border-radius: 8px;
+  }
+
+  .qr-hint {
+    font-size: 11px;
+    color: #9ca3af;
+    margin: 4px 0 0;
+  }
+}
+
+.comp-footer {
+  padding: 12px 16px;
+  text-align: center;
+
+  p { margin: 0; font-size: 12px; }
+  &:first-child { font-weight: 600; color: #374151; }
+  .comp-id { font-size: 10px; color: #d1d5db; font-family: monospace; margin-top: 4px; }
+}
+
+.acciones-comp {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}

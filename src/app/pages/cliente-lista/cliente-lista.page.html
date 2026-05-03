@@ -1,0 +1,113 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Clientes</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="abrirFormulario()">
+        <ion-icon slot="icon-only" name="person-add-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar color="primary">
+    <ion-searchbar [(ngModel)]="busqueda" (ionInput)="filtrar()" placeholder="Buscar cliente..." color="light"></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="onRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <ion-list>
+    <ion-item-sliding *ngFor="let c of clientesFiltrados">
+      <ion-item (click)="verDetalle(c)" detail="true">
+        <ion-avatar slot="start" class="cliente-avatar">
+          <span>{{ c.nombre.charAt(0).toUpperCase() }}</span>
+        </ion-avatar>
+        <ion-label>
+          <h2>{{ c.nombre }}</h2>
+          <p>{{ c.telefono }}</p>
+          <p *ngIf="c.notas">{{ c.notas }}</p>
+        </ion-label>
+        <div slot="end" class="deuda-info" *ngIf="deudaCliente[c.id] !== undefined">
+          <span class="monto-deuda" [class.sin-deuda]="deudaCliente[c.id] === 0">
+            ${{ deudaCliente[c.id] | number:'1.2-2' }}
+          </span>
+          <ion-badge [color]="colorDeuda(c.id)" *ngIf="deudaCliente[c.id] > 0">
+            {{ etiquetaDeuda(c.id) }}
+          </ion-badge>
+        </div>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-item-option color="primary" (click)="editarCliente(c)">
+          <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+        </ion-item-option>
+        <ion-item-option color="danger" (click)="confirmarEliminar(c)">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+  <div class="empty-state" *ngIf="clientesFiltrados.length === 0">
+    <ion-icon name="people-outline"></ion-icon>
+    <p>No hay clientes</p>
+    <ion-button fill="outline" color="primary" (click)="abrirFormulario()">Agregar primero</ion-button>
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="primary" (click)="abrirFormulario()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
+
+<!-- Modal Formulario -->
+<ion-modal [isOpen]="mostrarForm" (willDismiss)="cerrarForm()">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title>{{ editando ? 'Editar' : 'Nuevo' }} Cliente</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="cerrarForm()">
+            <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content>
+      <form [formGroup]="form" (ngSubmit)="guardar()">
+        <ion-list>
+          <ion-item>
+            <ion-label position="stacked">Nombre completo *</ion-label>
+            <ion-input formControlName="nombre" placeholder="María García"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Teléfono *</ion-label>
+            <ion-input formControlName="telefono" type="tel" placeholder="507-6500-0000"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Dirección</ion-label>
+            <ion-input formControlName="direccion" placeholder="Calle 50, Panamá"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Días de crédito</ion-label>
+            <ion-input formControlName="limiteDias" type="number" min="0" placeholder="30"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Notas</ion-label>
+            <ion-textarea formControlName="notas" rows="2" placeholder="Observaciones..."></ion-textarea>
+          </ion-item>
+        </ion-list>
+        <div class="form-actions">
+          <ion-button expand="block" color="primary" type="submit" [disabled]="form.invalid">
+            {{ editando ? 'Actualizar' : 'Guardar' }} Cliente
+          </ion-button>
+        </div>
+      </form>
+    </ion-content>
+  </ng-template>
+</ion-modal>

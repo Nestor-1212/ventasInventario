@@ -1,0 +1,40 @@
+.user-hero {
+  background: linear-gradient(135deg, #8B0000, #c41e3a);
+  padding: 32px 16px 24px;
+  text-align: center;
+
+  .user-avatar {
+    width: 72px;
+    height: 72px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    font-size: 32px;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+  }
+}
+
+.logout-item {
+  --color: var(--ion-color-danger);
+}
+
+.version-info {
+  text-align: center;
+  padding: 24px 16px;
+  color: var(--ion-color-medium);
+
+  p { margin: 2px 0; font-size: 12px; }
+}
+
+.form-actions { padding: 16px; }

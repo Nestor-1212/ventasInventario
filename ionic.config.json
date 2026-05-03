@@ -1,0 +1,7 @@
+{
+  "name": "VentasFrank",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

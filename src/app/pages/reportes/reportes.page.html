@@ -1,0 +1,98 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Reportes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="onRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="reportes-content">
+    <!-- KPIs globales -->
+    <div class="kpi-row">
+      <div class="kpi-mini">
+        <span class="kpi-val">${{ totalVentas | number:'1.2-2' }}</span>
+        <span class="kpi-lbl">Ventas totales</span>
+      </div>
+      <div class="kpi-mini">
+        <span class="kpi-val">${{ totalCobrado | number:'1.2-2' }}</span>
+        <span class="kpi-lbl">Cobrado</span>
+      </div>
+      <div class="kpi-mini rojo">
+        <span class="kpi-val">${{ totalDeuda | number:'1.2-2' }}</span>
+        <span class="kpi-lbl">Deuda</span>
+      </div>
+      <div class="kpi-mini verde">
+        <span class="kpi-val">${{ margenTotal | number:'1.2-2' }}</span>
+        <span class="kpi-lbl">Ganancia</span>
+      </div>
+    </div>
+
+    <!-- Top clientes por deuda -->
+    <div class="section-title">Clientes con mayor deuda</div>
+    <ion-card *ngFor="let c of topClientesDeuda; let i = index" class="ranking-card">
+      <ion-card-content>
+        <div class="ranking-row">
+          <div class="rank-num" [class]="'rank-' + (i+1)">{{ i + 1 }}</div>
+          <div class="rank-info">
+            <strong>{{ c.nombre }}</strong>
+            <span>{{ c.telefono }}</span>
+          </div>
+          <div class="rank-val">
+            <span class="deuda-val">${{ c.deuda | number:'1.2-2' }}</span>
+            <ion-badge [color]="c.vencida ? 'danger' : 'warning'">
+              {{ c.vencida ? 'Vencida' : 'Vigente' }}
+            </ion-badge>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="empty-state" *ngIf="topClientesDeuda.length === 0">
+      <ion-icon name="checkmark-circle" color="success"></ion-icon>
+      <p>Sin deudas pendientes</p>
+    </div>
+
+    <!-- Productos más vendidos -->
+    <div class="section-title" style="margin-top:16px">Productos más vendidos</div>
+    <ion-card *ngFor="let p of topProductos; let i = index" class="ranking-card">
+      <ion-card-content>
+        <div class="ranking-row">
+          <div class="rank-num" [class]="'rank-' + (i+1)">{{ i + 1 }}</div>
+          <div class="rank-info">
+            <strong>{{ p.nombre }}</strong>
+            <span>{{ p.tipo }}</span>
+          </div>
+          <div class="rank-val">
+            <span class="ventas-cnt">{{ p.cantidad }} uds.</span>
+            <span class="margen-val">+${{ p.margen | number:'1.2-2' }}</span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Resumen por estado -->
+    <div class="section-title" style="margin-top:16px">Resumen por estado</div>
+    <div class="estado-grid">
+      <div class="estado-card pagada">
+        <span class="est-num">{{ resumen.pagadas }}</span>
+        <span class="est-lbl">Pagadas</span>
+      </div>
+      <div class="estado-card parcial">
+        <span class="est-num">{{ resumen.parciales }}</span>
+        <span class="est-lbl">Parciales</span>
+      </div>
+      <div class="estado-card pendiente">
+        <span class="est-num">{{ resumen.pendientes }}</span>
+        <span class="est-lbl">Pendientes</span>
+      </div>
+    </div>
+
+    <div style="height:32px"></div>
+  </div>
+</ion-content>

@@ -1,0 +1,87 @@
+.menu-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0 8px;
+}
+
+.logo-container {
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logo-icon {
+  font-size: 26px;
+  color: #fff;
+}
+
+.menu-info {
+  h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+  }
+  p {
+    margin: 2px 0 4px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.8);
+  }
+}
+
+.rol-badge {
+  font-size: 10px;
+  color: var(--ion-color-primary);
+  font-weight: 700;
+}
+
+ion-list {
+  padding: 8px 0;
+}
+
+ion-item-divider {
+  --background: transparent;
+  --color: var(--ion-color-medium);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding-top: 16px;
+}
+
+ion-item {
+  --border-radius: 8px;
+  margin: 2px 8px;
+  --padding-start: 12px;
+
+  ion-icon {
+    font-size: 20px;
+  }
+}
+
+ion-item.active-item {
+  --background: rgba(139, 0, 0, 0.12);
+  --color: var(--ion-color-primary);
+  font-weight: 600;
+
+  ion-icon {
+    color: var(--ion-color-primary);
+  }
+}
+
+.logout-item {
+  margin-top: 8px;
+}
+
+.version-label {
+  text-align: center;
+  font-size: 11px;
+  color: var(--ion-color-medium);
+  margin: 8px 0;
+}

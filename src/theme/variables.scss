@@ -1,0 +1,81 @@
+// VentasFrank Theme — Azul + Blanco
+
+:root {
+  --ion-color-primary: #1565C0;
+  --ion-color-primary-rgb: 21,101,192;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255,255,255;
+  --ion-color-primary-shade: #1258aa;
+  --ion-color-primary-tint: #2c74c6;
+
+  --ion-color-secondary: #0288D1;
+  --ion-color-secondary-rgb: 2,136,209;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255,255,255;
+  --ion-color-secondary-shade: #0278b8;
+  --ion-color-secondary-tint: #1b94d6;
+
+  --ion-color-tertiary: #0D47A1;
+  --ion-color-tertiary-rgb: 13,71,161;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255,255,255;
+  --ion-color-tertiary-shade: #0b3e8e;
+  --ion-color-tertiary-tint: #2559aa;
+
+  --ion-color-success: #16a34a;
+  --ion-color-success-rgb: 22,163,74;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255,255,255;
+  --ion-color-success-shade: #138f41;
+  --ion-color-success-tint: #2dac5c;
+
+  --ion-color-warning: #d97706;
+  --ion-color-warning-rgb: 217,119,6;
+  --ion-color-warning-contrast: #ffffff;
+  --ion-color-warning-contrast-rgb: 255,255,255;
+  --ion-color-warning-shade: #bf6905;
+  --ion-color-warning-tint: #dd851f;
+
+  --ion-color-danger: #dc2626;
+  --ion-color-danger-rgb: 220,38,38;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255,255,255;
+  --ion-color-danger-shade: #c22121;
+  --ion-color-danger-tint: #e03c3c;
+
+  --ion-color-medium: #6b7280;
+  --ion-color-medium-rgb: 107,114,128;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255,255,255;
+  --ion-color-medium-shade: #5e6471;
+  --ion-color-medium-tint: #7a808d;
+
+  --ion-color-light: #f3f4f6;
+  --ion-color-light-rgb: 243,244,246;
+  --ion-color-light-contrast: #1f2937;
+  --ion-color-light-contrast-rgb: 31,41,55;
+  --ion-color-light-shade: #d6d8da;
+  --ion-color-light-tint: #f4f5f8;
+
+  --ion-background-color: #ffffff;
+  --ion-background-color-rgb: 255,255,255;
+  --ion-text-color: #1f2937;
+  --ion-text-color-rgb: 31,41,55;
+
+  --ion-font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --ion-toolbar-background: #1565C0;
+  --ion-toolbar-color: #ffffff;
+}
+
+body.dark-mode {
+  --ion-background-color: #111827;
+  --ion-background-color-rgb: 17,24,39;
+  --ion-text-color: #f9fafb;
+  --ion-text-color-rgb: 249,250,251;
+  --ion-color-light: #1f2937;
+  --ion-color-light-rgb: 31,41,55;
+  --ion-color-light-contrast: #f9fafb;
+  --ion-item-background: #1f2937;
+  --ion-card-background: #1f2937;
+  --ion-border-color: #374151;
+}

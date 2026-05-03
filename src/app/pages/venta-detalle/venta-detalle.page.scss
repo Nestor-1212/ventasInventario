@@ -1,0 +1,87 @@
+.venta-hero {
+  padding: 28px 16px;
+  text-align: center;
+
+  .hero-icon { font-size: 48px; display: block; margin: 0 auto 8px; }
+  h2 { margin: 0; font-size: 20px; font-weight: 700; }
+  p { margin: 4px 0 0; font-size: 13px; text-transform: capitalize; }
+
+  &.hero-pagada   { background: #f0fdf4; color: #16a34a; }
+  &.hero-parcial  { background: #fffbeb; color: #d97706; }
+  &.hero-pendiente { background: #fef2f2; color: #dc2626; }
+}
+
+.finanzas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--ion-border-color, #e5e7eb);
+  border-top: 1px solid var(--ion-border-color, #e5e7eb);
+  border-bottom: 1px solid var(--ion-border-color, #e5e7eb);
+  margin-bottom: 16px;
+}
+
+.fin-item {
+  background: var(--ion-background-color, #fff);
+  padding: 14px 8px;
+  text-align: center;
+
+  .fin-val {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+
+    &.verde { color: #16a34a; }
+    &.rojo  { color: #dc2626; }
+  }
+
+  .fin-lbl {
+    display: block;
+    font-size: 11px;
+    color: var(--ion-color-medium);
+    margin-top: 2px;
+  }
+}
+
+.fecha-limite {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--ion-text-color);
+
+  ion-icon { font-size: 16px; }
+}
+
+.item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--ion-border-color, #f3f4f6);
+
+  &:last-child { border-bottom: none; }
+}
+
+.item-info {
+  display: flex;
+  flex-direction: column;
+
+  strong { font-size: 14px; }
+  span { font-size: 12px; color: var(--ion-color-medium); }
+  .sku { font-size: 10px; font-family: monospace; }
+}
+
+.item-precio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+
+  span { font-size: 12px; color: var(--ion-color-medium); }
+  strong { font-size: 14px; }
+}
+
+.acciones {
+  padding: 16px;
+}

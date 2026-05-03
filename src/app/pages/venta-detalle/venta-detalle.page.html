@@ -1,0 +1,92 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/ventas"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle de Venta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content *ngIf="venta">
+  <!-- Estado hero -->
+  <div class="venta-hero" [class]="'hero-' + venta.estado">
+    <ion-icon [name]="iconoEstado(venta.estado)" class="hero-icon"></ion-icon>
+    <h2>{{ etiquetaEstado(venta.estado) }}</h2>
+    <p>{{ venta.fechaVenta | date:'EEEE, dd MMMM yyyy' }}</p>
+  </div>
+
+  <!-- Resumen financiero -->
+  <div class="finanzas-grid">
+    <div class="fin-item">
+      <span class="fin-val">${{ venta.total | number:'1.2-2' }}</span>
+      <span class="fin-lbl">Total</span>
+    </div>
+    <div class="fin-item">
+      <span class="fin-val verde">${{ venta.montoAbonado | number:'1.2-2' }}</span>
+      <span class="fin-lbl">Pagado</span>
+    </div>
+    <div class="fin-item">
+      <span class="fin-val rojo">${{ venta.saldoPendiente | number:'1.2-2' }}</span>
+      <span class="fin-lbl">Pendiente</span>
+    </div>
+  </div>
+
+  <!-- Cliente -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-subtitle>Cliente</ion-card-subtitle>
+      <ion-card-title>{{ venta.clienteNombre }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-button fill="outline" size="small" color="primary" (click)="verCliente()">
+        <ion-icon slot="start" name="person-outline"></ion-icon>
+        Ver perfil
+      </ion-button>
+      <div *ngIf="venta.fechaLimitePago" class="fecha-limite">
+        <ion-icon name="calendar-outline"></ion-icon>
+        Vence: {{ venta.fechaLimitePago | date:'dd/MM/yyyy' }}
+        <ion-badge [color]="estaVencida ? 'danger' : 'success'">
+          {{ estaVencida ? 'VENCIDA' : 'Vigente' }}
+        </ion-badge>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Artículos -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-subtitle>Artículos ({{ venta.items.length }})</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="item-row" *ngFor="let item of venta.items">
+        <div class="item-info">
+          <strong>{{ item.productoNombre }}</strong>
+          <span>{{ item.varianteDescripcion }}</span>
+          <span class="sku">{{ item.varianteSku }}</span>
+        </div>
+        <div class="item-precio">
+          <span>{{ item.cantidad }} × ${{ item.precioVenta | number:'1.2-2' }}</span>
+          <strong>${{ item.cantidad * item.precioVenta | number:'1.2-2' }}</strong>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Notas -->
+  <ion-card *ngIf="venta.notas">
+    <ion-card-header>
+      <ion-card-subtitle>Notas</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>{{ venta.notas }}</ion-card-content>
+  </ion-card>
+
+  <!-- Acciones -->
+  <div class="acciones" *ngIf="venta.estado !== 'pagada'">
+    <ion-button expand="block" color="success" (click)="irACliente()">
+      <ion-icon slot="start" name="cash-outline"></ion-icon>
+      Registrar Pago
+    </ion-button>
+  </div>
+
+  <div style="height:32px"></div>
+</ion-content>

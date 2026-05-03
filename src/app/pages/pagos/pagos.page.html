@@ -1,0 +1,121 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Pagos</ion-title>
+  </ion-toolbar>
+  <ion-toolbar color="primary">
+    <ion-searchbar [(ngModel)]="busqueda" (ionInput)="filtrar()" placeholder="Buscar cliente..." color="light"></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="onRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- KPI deuda total -->
+  <div class="deuda-banner">
+    <div class="deuda-item">
+      <span class="deuda-val">${{ deudaTotal | number:'1.2-2' }}</span>
+      <span class="deuda-lbl">Deuda total</span>
+    </div>
+    <div class="deuda-item">
+      <span class="deuda-val">{{ ventasVencidas }}</span>
+      <span class="deuda-lbl">Ventas vencidas</span>
+    </div>
+  </div>
+
+  <div class="section-title">Cobros pendientes</div>
+  <ion-list>
+    <ion-item *ngFor="let v of ventasPendientesFiltradas" (click)="cobrar(v)" detail="true" class="cobro-item">
+      <div slot="start" class="deuda-dot" [style.background]="colorDeuda(v)"></div>
+      <ion-label>
+        <h2>{{ v.clienteNombre }}</h2>
+        <p>{{ v.fechaVenta | date:'dd/MM/yyyy' }} · {{ v.items.length }} artículo(s)</p>
+        <p *ngIf="v.fechaLimitePago" class="vence">Vence: {{ v.fechaLimitePago | date:'dd/MM/yyyy' }}</p>
+      </ion-label>
+      <div slot="end" class="monto-col">
+        <span class="pendiente">${{ v.saldoPendiente | number:'1.2-2' }}</span>
+        <ion-badge [color]="v.estado === 'parcial' ? 'warning' : 'danger'">{{ v.estado }}</ion-badge>
+      </div>
+    </ion-item>
+  </ion-list>
+
+  <div class="empty-state" *ngIf="ventasPendientesFiltradas.length === 0">
+    <ion-icon name="checkmark-circle" color="success"></ion-icon>
+    <p>¡Sin deudas pendientes!</p>
+  </div>
+
+  <div class="section-title" style="margin-top:16px">Historial de pagos recientes</div>
+  <ion-list>
+    <ion-item *ngFor="let p of pagosFiltrados" (click)="verComprobante(p)">
+      <ion-icon slot="start" [name]="p.tipo === 'pago_total' ? 'checkmark-circle' : 'cash'" [color]="p.tipo === 'pago_total' ? 'success' : 'warning'"></ion-icon>
+      <ion-label>
+        <h3>{{ p.clienteNombre }}</h3>
+        <p>{{ p.fecha | date:'dd/MM/yyyy HH:mm' }} · {{ p.tipo === 'pago_total' ? 'Pago total' : 'Abono' }}</p>
+      </ion-label>
+      <ion-note slot="end" class="monto-pago">${{ p.monto | number:'1.2-2' }}</ion-note>
+    </ion-item>
+  </ion-list>
+</ion-content>
+
+<!-- Modal cobro rápido -->
+<ion-modal [isOpen]="mostrarCobro" (willDismiss)="cerrarCobro()">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title>Registrar Cobro</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="cerrarCobro()">
+            <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content *ngIf="ventaActiva">
+      <ion-list>
+        <ion-item>
+          <ion-label>
+            <p>Cliente</p>
+            <h3>{{ ventaActiva.clienteNombre }}</h3>
+          </ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>
+            <p>Saldo pendiente</p>
+            <h3 class="saldo-pendiente">${{ ventaActiva.saldoPendiente | number:'1.2-2' }}</h3>
+          </ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label position="stacked">Tipo de pago</ion-label>
+          <ion-select [(ngModel)]="tipoPago">
+            <ion-select-option value="abono">Abono parcial</ion-select-option>
+            <ion-select-option value="pago_total">Pago total</ion-select-option>
+          </ion-select>
+        </ion-item>
+        <ion-item *ngIf="tipoPago === 'abono'">
+          <ion-label position="stacked">Monto ($) *</ion-label>
+          <ion-input [(ngModel)]="montoCobro" type="number" min="0.01" [max]="ventaActiva.saldoPendiente" placeholder="0.00"></ion-input>
+        </ion-item>
+        <ion-item *ngIf="tipoPago === 'pago_total'">
+          <ion-label>
+            <p>Monto a cobrar</p>
+            <h3 class="saldo-pendiente">${{ ventaActiva.saldoPendiente | number:'1.2-2' }}</h3>
+          </ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label position="stacked">Notas</ion-label>
+          <ion-input [(ngModel)]="notasCobro" placeholder="Observaciones..."></ion-input>
+        </ion-item>
+      </ion-list>
+      <div class="form-actions">
+        <ion-button expand="block" color="success" (click)="confirmarCobro()">
+          <ion-icon slot="start" name="cash-outline"></ion-icon>
+          Confirmar Cobro
+        </ion-button>
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>

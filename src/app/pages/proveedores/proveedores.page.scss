@@ -1,0 +1,30 @@
+.prov-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1e3a5f, #2d5f9e);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.productos-tag {
+  font-size: 11px;
+  color: #8B0000;
+  font-weight: 500;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--ion-color-medium);
+
+  ion-icon { font-size: 56px; display: block; margin: 0 auto 12px; }
+  p { margin: 0 0 16px; }
+}
+
+.form-actions { padding: 16px; }

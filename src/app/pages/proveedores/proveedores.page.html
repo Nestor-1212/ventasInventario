@@ -1,0 +1,101 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Proveedores</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="abrirFormulario()">
+        <ion-icon slot="icon-only" name="add-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="onRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <ion-list>
+    <ion-item-sliding *ngFor="let p of proveedores">
+      <ion-item>
+        <div slot="start" class="prov-avatar">
+          {{ p.nombre.charAt(0).toUpperCase() }}
+        </div>
+        <ion-label>
+          <h2>{{ p.nombre }}</h2>
+          <p>{{ p.telefono }}</p>
+          <p class="productos-tag">{{ p.productos }}</p>
+        </ion-label>
+        <ion-button slot="end" fill="clear" (click)="llamar(p)">
+          <ion-icon slot="icon-only" name="call-outline" color="primary"></ion-icon>
+        </ion-button>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-item-option color="primary" (click)="editarProveedor(p)">
+          <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+        </ion-item-option>
+        <ion-item-option color="danger" (click)="confirmarEliminar(p)">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+  <div class="empty-state" *ngIf="proveedores.length === 0">
+    <ion-icon name="business-outline"></ion-icon>
+    <p>Sin proveedores</p>
+    <ion-button fill="outline" (click)="abrirFormulario()">Agregar primero</ion-button>
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="primary" (click)="abrirFormulario()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
+
+<!-- Modal Formulario -->
+<ion-modal [isOpen]="mostrarForm" (willDismiss)="cerrarForm()">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title>{{ editando ? 'Editar' : 'Nuevo' }} Proveedor</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="cerrarForm()">
+            <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content>
+      <form [formGroup]="form" (ngSubmit)="guardar()">
+        <ion-list>
+          <ion-item>
+            <ion-label position="stacked">Nombre *</ion-label>
+            <ion-input formControlName="nombre" placeholder="Distribuidora ABC"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Teléfono *</ion-label>
+            <ion-input formControlName="telefono" type="tel" placeholder="507-6500-0000"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Productos que suministra</ion-label>
+            <ion-input formControlName="productos" placeholder="Zapatillas, Ropa..."></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Notas</ion-label>
+            <ion-textarea formControlName="notas" rows="2" placeholder="Observaciones..."></ion-textarea>
+          </ion-item>
+        </ion-list>
+        <div class="form-actions">
+          <ion-button expand="block" color="primary" type="submit" [disabled]="form.invalid">
+            {{ editando ? 'Actualizar' : 'Guardar' }}
+          </ion-button>
+        </div>
+      </form>
+    </ion-content>
+  </ng-template>
+</ion-modal>

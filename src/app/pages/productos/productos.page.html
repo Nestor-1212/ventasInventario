@@ -1,0 +1,220 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Productos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="abrirFormulario()">
+        <ion-icon slot="icon-only" name="add-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar color="primary">
+    <ion-searchbar [(ngModel)]="busqueda" (ionInput)="filtrar()" placeholder="Buscar producto..." color="light"></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="onRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Filtro tipo -->
+  <div class="filtro-bar">
+    <ion-chip *ngFor="let t of tipos" [color]="filtroTipo === t.val ? 'primary' : 'light'" (click)="setFiltro(t.val)">
+      {{ t.label }}
+    </ion-chip>
+  </div>
+
+  <ion-list>
+    <ion-item-sliding *ngFor="let p of productosFiltrados">
+      <ion-item (click)="verDetalle(p)" detail="true">
+        <div slot="start" class="tipo-badge">
+          <ion-icon [name]="iconoTipo(p.tipo)"></ion-icon>
+        </div>
+        <ion-label>
+          <h2>{{ p.nombre }}</h2>
+          <p>{{ p.marca }} · {{ p.tipo }}</p>
+          <div class="variantes-info">
+            <ion-badge color="medium">{{ totalStock(p) }} en stock</ion-badge>
+            <ion-badge *ngIf="tieneStockBajo(p)" color="warning">Stock bajo</ion-badge>
+          </div>
+        </ion-label>
+        <div slot="end" class="precio-col">
+          <span class="precio-venta">${{ p.precioVenta | number:'1.2-2' }}</span>
+          <span class="precio-costo" *ngIf="esAdmin">Costo: ${{ p.precioCosto | number:'1.2-2' }}</span>
+        </div>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-item-option color="primary" (click)="editarProducto(p)">
+          <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+        </ion-item-option>
+        <ion-item-option color="danger" (click)="confirmarEliminar(p)">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+  <div class="empty-state" *ngIf="productosFiltrados.length === 0">
+    <ion-icon name="shirt-outline"></ion-icon>
+    <p>No hay productos</p>
+    <ion-button fill="outline" color="primary" (click)="abrirFormulario()">Agregar primero</ion-button>
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="primary" (click)="abrirFormulario()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
+
+<!-- Modal Formulario -->
+<ion-modal #modalForm [isOpen]="mostrarForm" (willDismiss)="cerrarForm()">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title>{{ editando ? 'Editar' : 'Nuevo' }} Producto</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="cerrarForm()">
+            <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="form-content">
+      <form [formGroup]="form" (ngSubmit)="guardar()">
+        <ion-list>
+          <ion-item>
+            <ion-label position="stacked">Nombre *</ion-label>
+            <ion-input formControlName="nombre" placeholder="Nike Air Max 270"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Tipo *</ion-label>
+            <ion-select formControlName="tipo" placeholder="Seleccionar tipo">
+              <ion-select-option value="ropa">Ropa</ion-select-option>
+              <ion-select-option value="zapatillas">Zapatillas</ion-select-option>
+              <ion-select-option value="gorras">Gorras</ion-select-option>
+              <ion-select-option value="medias">Medias</ion-select-option>
+              <ion-select-option value="otro">Otro</ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Marca</ion-label>
+            <ion-input formControlName="marca" placeholder="Nike, Adidas..."></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Descripción</ion-label>
+            <ion-textarea formControlName="descripcion" rows="2"></ion-textarea>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Precio de Costo ($) *</ion-label>
+            <ion-input formControlName="precioCosto" type="number" min="0"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Precio de Venta ($) *</ion-label>
+            <ion-input formControlName="precioVenta" type="number" min="0"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Stock mínimo de alerta</ion-label>
+            <ion-input formControlName="stockMinimo" type="number" min="0"></ion-input>
+          </ion-item>
+        </ion-list>
+
+        <!-- Variantes -->
+        <div class="variantes-section">
+          <div class="variantes-header">
+            <h3>Variantes</h3>
+            <ion-button size="small" fill="outline" color="primary" (click)="agregarVariante()">
+              <ion-icon slot="start" name="add-outline"></ion-icon>
+              Agregar
+            </ion-button>
+          </div>
+
+          <div class="variante-row" *ngFor="let v of variantes; let i = index">
+            <ion-input [(ngModel)]="v.color" [ngModelOptions]="{standalone: true}" placeholder="Color"></ion-input>
+            <ion-input [(ngModel)]="v.talla" [ngModelOptions]="{standalone: true}" placeholder="Talla"></ion-input>
+            <ion-input [(ngModel)]="v.cantidad" [ngModelOptions]="{standalone: true}" type="number" min="0" placeholder="Cant"></ion-input>
+            <ion-button fill="clear" color="danger" (click)="quitarVariante(i)">
+              <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <ion-button expand="block" color="primary" type="submit" [disabled]="form.invalid">
+            {{ editando ? 'Actualizar' : 'Guardar' }} Producto
+          </ion-button>
+        </div>
+      </form>
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+<!-- Modal Detalle -->
+<ion-modal [isOpen]="mostrarDetalle" (willDismiss)="cerrarDetalle()">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title>{{ productoSeleccionado?.nombre }}</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="cerrarDetalle()">
+            <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content *ngIf="productoSeleccionado">
+      <ion-list>
+        <ion-item>
+          <ion-label>
+            <p>Tipo</p>
+            <h3>{{ productoSeleccionado.tipo }} · {{ productoSeleccionado.marca }}</h3>
+          </ion-label>
+        </ion-item>
+        <ion-item *ngIf="productoSeleccionado.descripcion">
+          <ion-label>
+            <p>Descripción</p>
+            <h3>{{ productoSeleccionado.descripcion }}</h3>
+          </ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>
+            <p>Precio venta</p>
+            <h3 class="precio-verde">${{ productoSeleccionado.precioVenta | number:'1.2-2' }}</h3>
+          </ion-label>
+          <ion-label *ngIf="esAdmin">
+            <p>Precio costo</p>
+            <h3>${{ productoSeleccionado.precioCosto | number:'1.2-2' }}</h3>
+          </ion-label>
+        </ion-item>
+        <ion-item *ngIf="esAdmin">
+          <ion-label>
+            <p>Margen de ganancia</p>
+            <h3 class="precio-verde">{{ margen(productoSeleccionado) | number:'1.1-1' }}%</h3>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+
+      <div class="variantes-section">
+        <div class="variantes-header">
+          <h3>Variantes ({{ productoSeleccionado.variantes.length }})</h3>
+        </div>
+        <div class="variante-chip" *ngFor="let v of productoSeleccionado.variantes">
+          <div class="variante-chip-top">
+            <span class="sku">{{ v.sku }}</span>
+            <ion-badge [color]="v.estado === 'disponible' ? 'success' : 'medium'">{{ v.estado }}</ion-badge>
+          </div>
+          <div class="variante-chip-info">
+            <span>{{ v.color }} / {{ v.talla }}</span>
+            <span class="stock" [class.stock-bajo]="v.cantidad <= productoSeleccionado.stockMinimo">
+              {{ v.cantidad }} unidades
+            </span>
+          </div>
+        </div>
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>

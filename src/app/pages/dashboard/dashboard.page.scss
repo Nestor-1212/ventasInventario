@@ -1,0 +1,150 @@
+.dashboard-content {
+  padding: 16px;
+}
+
+.greeting {
+  margin-bottom: 20px;
+  h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ion-text-color);
+  }
+  p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--ion-color-medium);
+    text-transform: capitalize;
+  }
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.kpi-card {
+  border-radius: 16px;
+  padding: 16px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+
+  .kpi-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    background: rgba(255,255,255,0.25);
+
+    ion-icon {
+      font-size: 22px;
+      color: #fff;
+    }
+  }
+
+  .kpi-value {
+    display: block;
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .kpi-label {
+    display: block;
+    font-size: 11px;
+    color: rgba(255,255,255,0.85);
+    margin-top: 2px;
+  }
+
+  .kpi-sub {
+    margin-top: 8px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.7);
+  }
+}
+
+.kpi-ventas { background: linear-gradient(135deg, #1565C0, #1976D2); }
+.kpi-deuda  { background: linear-gradient(135deg, #0D47A1, #1565C0); }
+.kpi-stock  { background: linear-gradient(135deg, #d97706, #f59e0b); }
+.kpi-vencidas { background: linear-gradient(135deg, #dc2626, #ef4444); }
+
+.section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ion-color-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 12px;
+}
+
+.acciones-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 24px;
+
+  .accion-card {
+    margin: 0;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+
+    ion-card-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 14px 4px;
+
+      ion-icon { font-size: 28px; }
+      span { font-size: 11px; text-align: center; color: var(--ion-text-color); font-weight: 500; }
+    }
+  }
+}
+
+.venta-card {
+  margin: 0 0 10px;
+  border-radius: 14px;
+  cursor: pointer;
+
+  ion-card-content { padding: 14px; }
+}
+
+.venta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.venta-info {
+  display: flex;
+  flex-direction: column;
+
+  strong { font-size: 14px; }
+  .venta-fecha { font-size: 12px; color: var(--ion-color-medium); margin-top: 2px; }
+}
+
+.venta-monto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+
+  .deuda { font-size: 16px; font-weight: 700; color: #dc2626; }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 32px;
+  color: var(--ion-color-medium);
+
+  ion-icon { font-size: 48px; display: block; margin: 0 auto 8px; }
+  p { font-size: 14px; }
+}

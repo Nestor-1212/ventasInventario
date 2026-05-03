@@ -1,0 +1,85 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/pagos"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Comprobante</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="compartirWhatsApp()">
+        <ion-icon slot="icon-only" name="logo-whatsapp"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content *ngIf="pago">
+  <div class="comprobante-card" id="comprobante">
+    <!-- Header -->
+    <div class="comp-header">
+      <ion-icon name="storefront" class="comp-logo"></ion-icon>
+      <h2>VentasFrank</h2>
+      <p>Comprobante de Pago</p>
+    </div>
+
+    <!-- Info pago -->
+    <div class="comp-body">
+      <div class="comp-row">
+        <span>Fecha</span>
+        <strong>{{ pago.fecha | date:'dd/MM/yyyy HH:mm' }}</strong>
+      </div>
+      <div class="comp-row">
+        <span>Cliente</span>
+        <strong>{{ pago.clienteNombre }}</strong>
+      </div>
+      <div class="comp-row">
+        <span>Tipo</span>
+        <strong>{{ pago.tipo === 'pago_total' ? 'Pago total' : 'Abono parcial' }}</strong>
+      </div>
+      <div class="comp-row monto-row">
+        <span>Monto pagado</span>
+        <strong class="monto-pagado">${{ pago.monto | number:'1.2-2' }}</strong>
+      </div>
+      <div class="comp-row" *ngIf="venta">
+        <span>Saldo restante</span>
+        <strong [class.sin-deuda]="venta.saldoPendiente === 0">${{ venta.saldoPendiente | number:'1.2-2' }}</strong>
+      </div>
+      <div class="comp-row" *ngIf="pago.notas">
+        <span>Notas</span>
+        <strong>{{ pago.notas }}</strong>
+      </div>
+    </div>
+
+    <!-- Artículos -->
+    <div class="comp-items" *ngIf="venta">
+      <p class="comp-section-title">Artículos en esta venta</p>
+      <div class="comp-item" *ngFor="let item of venta.items">
+        <span>{{ item.productoNombre }}</span>
+        <span>{{ item.varianteDescripcion }}</span>
+        <span class="item-monto">${{ item.precioVenta * item.cantidad | number:'1.2-2' }}</span>
+      </div>
+    </div>
+
+    <!-- QR -->
+    <div class="comp-qr">
+      <p class="comp-section-title">Perfil del cliente (QR)</p>
+      <canvas #qrCanvas class="qr-canvas"></canvas>
+      <p class="qr-hint">Escanear para ver historial completo</p>
+    </div>
+
+    <div class="comp-footer">
+      <p>Gracias por su compra</p>
+      <p class="comp-id">ID: {{ pago.id }}</p>
+    </div>
+  </div>
+
+  <div class="acciones-comp">
+    <ion-button expand="block" color="primary" fill="outline" (click)="compartirWhatsApp()">
+      <ion-icon slot="start" name="logo-whatsapp"></ion-icon>
+      Compartir por WhatsApp
+    </ion-button>
+    <ion-button expand="block" color="medium" fill="outline" routerLink="/pagos">
+      <ion-icon slot="start" name="arrow-back-outline"></ion-icon>
+      Volver a Pagos
+    </ion-button>
+  </div>
+</ion-content>

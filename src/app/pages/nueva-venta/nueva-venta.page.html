@@ -1,0 +1,165 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/ventas"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Nueva Venta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="paso-section">
+    <!-- Paso 1: Seleccionar cliente -->
+    <div class="paso-card">
+      <div class="paso-header">
+        <div class="paso-num">1</div>
+        <h3>Cliente</h3>
+      </div>
+      <ion-item lines="none" class="cliente-selector" button (click)="abrirSelectorCliente()">
+        <ion-icon slot="start" name="person-outline" color="primary"></ion-icon>
+        <ion-label>
+          <span *ngIf="!clienteSeleccionado" class="placeholder-text">Seleccionar cliente...</span>
+          <h3 *ngIf="clienteSeleccionado">{{ clienteSeleccionado.nombre }}</h3>
+          <p *ngIf="clienteSeleccionado">{{ clienteSeleccionado.telefono }}</p>
+        </ion-label>
+        <ion-icon slot="end" name="chevron-forward-outline" color="medium"></ion-icon>
+      </ion-item>
+    </div>
+
+    <!-- Paso 2: Agregar productos -->
+    <div class="paso-card">
+      <div class="paso-header">
+        <div class="paso-num">2</div>
+        <h3>Productos</h3>
+        <ion-button size="small" fill="outline" (click)="abrirSelectorProducto()">
+          <ion-icon slot="start" name="add-outline"></ion-icon>
+          Agregar
+        </ion-button>
+      </div>
+
+      <div class="items-lista" *ngIf="itemsVenta.length > 0">
+        <div class="item-venta" *ngFor="let item of itemsVenta; let i = index">
+          <div class="item-info">
+            <strong>{{ item.productoNombre }}</strong>
+            <span class="item-desc">{{ item.varianteDescripcion }}</span>
+          </div>
+          <div class="item-controls">
+            <button class="qty-btn" (click)="cambiarCantidad(i, -1)">−</button>
+            <span class="qty">{{ item.cantidad }}</span>
+            <button class="qty-btn" (click)="cambiarCantidad(i, 1)">+</button>
+            <span class="item-precio">${{ item.precioVenta * item.cantidad | number:'1.2-2' }}</span>
+            <ion-button fill="clear" color="danger" size="small" (click)="quitarItem(i)">
+              <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+      </div>
+
+      <div class="items-empty" *ngIf="itemsVenta.length === 0">
+        <p>Sin productos. Toca "Agregar" para buscar.</p>
+      </div>
+    </div>
+
+    <!-- Paso 3: Pago -->
+    <div class="paso-card">
+      <div class="paso-header">
+        <div class="paso-num">3</div>
+        <h3>Pago</h3>
+      </div>
+
+      <div class="resumen-total">
+        <div class="resumen-row">
+          <span>Total</span>
+          <strong>${{ total | number:'1.2-2' }}</strong>
+        </div>
+        <div class="resumen-row">
+          <span>Abono inicial</span>
+          <ion-input type="number" [(ngModel)]="montoAbonado" min="0" [max]="total" placeholder="0.00" class="abono-input"></ion-input>
+        </div>
+        <div class="resumen-row pendiente-row">
+          <span>Pendiente</span>
+          <strong class="monto-pendiente">${{ pendiente | number:'1.2-2' }}</strong>
+        </div>
+      </div>
+
+      <ion-item lines="none">
+        <ion-label position="stacked">Fecha límite de pago</ion-label>
+        <ion-input type="date" [(ngModel)]="fechaLimite"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-label position="stacked">Notas</ion-label>
+        <ion-input [(ngModel)]="notas" placeholder="Observaciones..."></ion-input>
+      </ion-item>
+    </div>
+
+    <div class="accion-confirmar">
+      <ion-button expand="block" color="primary" size="large" (click)="confirmarVenta()" [disabled]="!puedeConfirmar">
+        <ion-icon slot="start" name="checkmark-circle-outline"></ion-icon>
+        Confirmar Venta
+      </ion-button>
+    </div>
+  </div>
+</ion-content>
+
+<!-- Modal selector de cliente -->
+<ion-modal [isOpen]="mostrarClientes" (willDismiss)="mostrarClientes=false">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title>Seleccionar Cliente</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="mostrarClientes=false">
+            <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+      <ion-toolbar color="primary">
+        <ion-searchbar [(ngModel)]="busCliente" (ionInput)="filtrarClientes()" color="light" placeholder="Buscar..."></ion-searchbar>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content>
+      <ion-list>
+        <ion-item button *ngFor="let c of clientesFiltrados" (click)="seleccionarCliente(c)">
+          <ion-label>
+            <h3>{{ c.nombre }}</h3>
+            <p>{{ c.telefono }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+<!-- Modal selector de producto -->
+<ion-modal [isOpen]="mostrarProductos" (willDismiss)="mostrarProductos=false">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title>Agregar Producto</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="mostrarProductos=false">
+            <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+      <ion-toolbar color="primary">
+        <ion-searchbar [(ngModel)]="busProducto" (ionInput)="filtrarProductos()" color="light" placeholder="Buscar..."></ion-searchbar>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content>
+      <ion-list>
+        <div *ngFor="let p of productosFiltrados">
+          <ion-list-header>{{ p.nombre }} — ${{ p.precioVenta | number:'1.2-2' }}</ion-list-header>
+          <ion-item button *ngFor="let v of variantesDisponibles(p)" (click)="agregarItem(p, v)">
+            <ion-label>
+              <h3>{{ v.color }} / {{ v.talla }}</h3>
+              <p>SKU: {{ v.sku }} · {{ v.cantidad }} disponibles</p>
+            </ion-label>
+            <ion-badge slot="end" color="success">${{ p.precioVenta | number:'1.2-2' }}</ion-badge>
+          </ion-item>
+        </div>
+      </ion-list>
+    </ion-content>
+  </ng-template>
+</ion-modal>

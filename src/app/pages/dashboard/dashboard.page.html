@@ -1,0 +1,130 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Dashboard</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="recargar()">
+        <ion-icon slot="icon-only" name="refresh-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="onRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="dashboard-content">
+    <!-- Saludo -->
+    <div class="greeting">
+      <h2>Hola, {{ usuarioNombre }} 👋</h2>
+      <p>{{ fechaHoy }}</p>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card kpi-ventas" (click)="ir('/ventas')">
+        <div class="kpi-icon">
+          <ion-icon name="bag-handle"></ion-icon>
+        </div>
+        <div class="kpi-data">
+          <span class="kpi-value">{{ kpi.ventasHoy }}</span>
+          <span class="kpi-label">Ventas hoy</span>
+        </div>
+        <div class="kpi-sub" *ngIf="esAdmin">${{ kpi.montoVentasHoy | number:'1.2-2' }}</div>
+        <div class="kpi-sub" *ngIf="!esAdmin">Ver detalle</div>
+      </div>
+
+      <div class="kpi-card kpi-deuda" (click)="ir('/clientes')">
+        <div class="kpi-icon">
+          <ion-icon name="alert-circle"></ion-icon>
+        </div>
+        <div class="kpi-data">
+          <span class="kpi-value" *ngIf="esAdmin">${{ kpi.deudaTotal | number:'1.2-2' }}</span>
+          <span class="kpi-value" *ngIf="!esAdmin">{{ kpi.clientesConDeudaVencida }}</span>
+          <span class="kpi-label" *ngIf="esAdmin">Deuda total</span>
+          <span class="kpi-label" *ngIf="!esAdmin">Clientes vencidos</span>
+        </div>
+        <div class="kpi-sub">{{ kpi.clientesConDeudaVencida }} clientes vencidos</div>
+      </div>
+
+      <div class="kpi-card kpi-stock" (click)="ir('/productos')">
+        <div class="kpi-icon">
+          <ion-icon name="warning"></ion-icon>
+        </div>
+        <div class="kpi-data">
+          <span class="kpi-value">{{ kpi.productosStockBajo }}</span>
+          <span class="kpi-label">Stock bajo</span>
+        </div>
+        <div class="kpi-sub">Requieren reposición</div>
+      </div>
+
+      <div class="kpi-card kpi-vencidas" (click)="ir('/ventas')">
+        <div class="kpi-icon">
+          <ion-icon name="time"></ion-icon>
+        </div>
+        <div class="kpi-data">
+          <span class="kpi-value">{{ kpi.clientesConDeudaVencida }}</span>
+          <span class="kpi-label">Deudas vencidas</span>
+        </div>
+        <div class="kpi-sub">Clientes en mora</div>
+      </div>
+    </div>
+
+    <!-- Acciones rápidas -->
+    <div class="section-title">Acciones rápidas</div>
+    <div class="acciones-grid">
+      <ion-card class="accion-card" (click)="ir('/nueva-venta')">
+        <ion-card-content>
+          <ion-icon name="add-circle" color="primary"></ion-icon>
+          <span>Nueva Venta</span>
+        </ion-card-content>
+      </ion-card>
+      <ion-card class="accion-card" (click)="ir('/pagos')">
+        <ion-card-content>
+          <ion-icon name="cash" color="success"></ion-icon>
+          <span>Cobrar</span>
+        </ion-card-content>
+      </ion-card>
+      <ion-card class="accion-card" (click)="ir('/clientes')">
+        <ion-card-content>
+          <ion-icon name="person-add" color="secondary"></ion-icon>
+          <span>Cliente</span>
+        </ion-card-content>
+      </ion-card>
+      <ion-card class="accion-card" (click)="ir('/productos')">
+        <ion-card-content>
+          <ion-icon name="shirt" color="tertiary"></ion-icon>
+          <span>Producto</span>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Ventas recientes -->
+    <div class="section-title">Ventas pendientes de cobro</div>
+    <ion-card *ngFor="let v of ventasPendientes" class="venta-card" (click)="ir('/ventas/'+v.id)">
+      <ion-card-content>
+        <div class="venta-row">
+          <div class="venta-info">
+            <strong>{{ v.clienteNombre }}</strong>
+            <span class="venta-fecha">{{ v.fechaVenta | date:'dd/MM/yyyy' }}</span>
+          </div>
+          <div class="venta-monto">
+            <span class="deuda">${{ v.saldoPendiente | number:'1.2-2' }}</span>
+            <ion-badge [color]="v.estado === 'parcial' ? 'warning' : 'danger'">
+              {{ v.estado === 'parcial' ? 'Parcial' : 'Pendiente' }}
+            </ion-badge>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="empty-state" *ngIf="ventasPendientes.length === 0">
+      <ion-icon name="checkmark-circle" color="success"></ion-icon>
+      <p>¡Todo al día! Sin deudas pendientes.</p>
+    </div>
+  </div>
+</ion-content>

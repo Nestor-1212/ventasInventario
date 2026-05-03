@@ -1,0 +1,135 @@
+.paso-section {
+  padding: 16px;
+}
+
+.paso-card {
+  background: var(--ion-card-background, #fff);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.paso-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+
+  .paso-num {
+    width: 28px;
+    height: 28px;
+    background: #8B0000;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  h3 {
+    margin: 0;
+    flex: 1;
+    font-size: 15px;
+    font-weight: 600;
+  }
+}
+
+.cliente-selector {
+  border: 1px solid var(--ion-border-color, #e5e7eb);
+  border-radius: 10px;
+  --inner-padding-start: 0;
+
+  .placeholder-text { color: var(--ion-color-medium); }
+}
+
+.items-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item-venta {
+  border: 1px solid var(--ion-border-color, #e5e7eb);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.item-info {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 8px;
+
+  strong { font-size: 14px; }
+  .item-desc { font-size: 12px; color: var(--ion-color-medium); }
+}
+
+.item-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .qty-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid #8B0000;
+    background: #fff;
+    color: #8B0000;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .qty { font-size: 16px; font-weight: 600; min-width: 20px; text-align: center; }
+  .item-precio { flex: 1; text-align: right; font-weight: 700; font-size: 14px; }
+}
+
+.items-empty {
+  text-align: center;
+  padding: 16px;
+  color: var(--ion-color-medium);
+  font-size: 13px;
+}
+
+.resumen-total {
+  padding: 4px 0;
+}
+
+.resumen-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--ion-border-color, #f3f4f6);
+  font-size: 14px;
+
+  strong { font-size: 16px; }
+}
+
+.pendiente-row {
+  border-bottom: none;
+  padding-top: 12px;
+}
+
+.monto-pendiente {
+  font-size: 20px;
+  color: #dc2626;
+}
+
+.abono-input {
+  text-align: right;
+  font-weight: 700;
+  max-width: 120px;
+  --placeholder-color: var(--ion-color-medium);
+  border-bottom: 2px solid #8B0000;
+}
+
+.accion-confirmar {
+  padding: 8px 0 32px;
+}

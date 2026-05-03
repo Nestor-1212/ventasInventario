@@ -1,0 +1,83 @@
+.deuda-banner {
+  display: flex;
+  background: linear-gradient(135deg, #8B0000, #c41e3a);
+  padding: 16px;
+  gap: 1px;
+
+  .deuda-item {
+    flex: 1;
+    text-align: center;
+    color: #fff;
+
+    .deuda-val {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .deuda-lbl {
+      display: block;
+      font-size: 11px;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+  }
+}
+
+.section-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ion-color-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 12px 16px 4px;
+}
+
+.cobro-item {
+  --min-height: 72px;
+}
+
+.deuda-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.vence {
+  font-size: 11px;
+  color: #dc2626;
+}
+
+.monto-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+
+  .pendiente { font-size: 15px; font-weight: 700; color: #dc2626; }
+}
+
+.monto-pago {
+  font-size: 15px;
+  font-weight: 700;
+  color: #16a34a;
+}
+
+.saldo-pendiente {
+  font-size: 18px;
+  font-weight: 700;
+  color: #dc2626;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 32px;
+  color: var(--ion-color-medium);
+
+  ion-icon { font-size: 48px; display: block; margin: 0 auto 8px; }
+  p { font-size: 14px; }
+}
+
+.form-actions { padding: 16px; }
